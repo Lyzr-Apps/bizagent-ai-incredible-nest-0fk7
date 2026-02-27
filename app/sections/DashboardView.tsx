@@ -12,7 +12,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import {
   RiSearchEyeLine, RiFlashlightLine, RiCheckDoubleLine, RiTimeLine,
-  RiArrowRightLine, RiDeleteBinLine,
+  RiArrowRightLine, RiDeleteBinLine, RiHistoryLine,
   RiMailLine, RiPhoneLine, RiGlobalLine, RiBuilding2Line,
   RiSaveLine, RiCheckLine
 } from 'react-icons/ri';
