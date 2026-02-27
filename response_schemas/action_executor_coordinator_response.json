@@ -1,0 +1,96 @@
+{
+  "agent_name": "Action Executor Coordinator",
+  "agent_id": "69a1937a177bcf99abd099ec",
+  "description": "Orchestrates direct action execution flow \u2014 routes user instructions directly to Execution and Critic sub-agents, bypassing planning and analysis stages",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "pipeline_status": "string",
+    "execution_result": {
+      "execution_summary": "string",
+      "total_actions": "number",
+      "completed_actions": "number",
+      "failed_actions": "number",
+      "actions": [
+        {
+          "action_id": "number",
+          "action_type": "string",
+          "description": "string",
+          "status": "string",
+          "details": "string",
+          "count": "number"
+        }
+      ],
+      "metrics": {
+        "emails_sent": "number",
+        "sms_sent": "number",
+        "whatsapp_sent": "number",
+        "reports_generated": "number"
+      }
+    },
+    "critic_result": {
+      "verification_summary": "string",
+      "overall_status": "string",
+      "success_rate": "number",
+      "total_verified": "number",
+      "successful": "number",
+      "failed": "number",
+      "retried": "number",
+      "verification_details": [
+        {
+          "item": "string",
+          "status": "string",
+          "notes": "string",
+          "retry_recommended": "boolean"
+        }
+      ],
+      "recommendations": "string",
+      "quality_score": "string"
+    }
+  },
+  "example_response": {
+    "pipeline_status": "sample string",
+    "execution_result": {
+      "execution_summary": "sample string",
+      "total_actions": 0,
+      "completed_actions": 0,
+      "failed_actions": 0,
+      "actions": [
+        {
+          "action_id": 0,
+          "action_type": "sample string",
+          "description": "sample string",
+          "status": "sample string",
+          "details": "sample string",
+          "count": 0
+        }
+      ],
+      "metrics": {
+        "emails_sent": 0,
+        "sms_sent": 0,
+        "whatsapp_sent": 0,
+        "reports_generated": 0
+      }
+    },
+    "critic_result": {
+      "verification_summary": "sample string",
+      "overall_status": "sample string",
+      "success_rate": 0,
+      "total_verified": 0,
+      "successful": 0,
+      "failed": 0,
+      "retried": 0,
+      "verification_details": [
+        {
+          "item": "sample string",
+          "status": "sample string",
+          "notes": "sample string",
+          "retry_recommended": false
+        }
+      ],
+      "recommendations": "sample string",
+      "quality_score": "sample string"
+    }
+  }
+}

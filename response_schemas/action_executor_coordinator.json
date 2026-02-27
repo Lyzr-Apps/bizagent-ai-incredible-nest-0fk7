@@ -1,0 +1,80 @@
+{
+  "agent_id": "69a1937a177bcf99abd099ec",
+  "agent_name": "Action Executor Coordinator",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "pipeline_status": {
+      "type": "string"
+    },
+    "execution_result": {
+      "type": "object",
+      "properties": {
+        "execution_summary": {"type": "string"},
+        "total_actions": {"type": "number"},
+        "completed_actions": {"type": "number"},
+        "failed_actions": {"type": "number"},
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action_id": {"type": "number"},
+              "action_type": {"type": "string"},
+              "description": {"type": "string"},
+              "status": {"type": "string"},
+              "details": {"type": "string"},
+              "count": {"type": "number"}
+            },
+            "required": ["action_id", "action_type", "description", "status", "details", "count"],
+            "additionalProperties": false
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "emails_sent": {"type": "number"},
+            "sms_sent": {"type": "number"},
+            "whatsapp_sent": {"type": "number"},
+            "reports_generated": {"type": "number"}
+          },
+          "required": ["emails_sent", "sms_sent", "whatsapp_sent", "reports_generated"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["execution_summary", "total_actions", "completed_actions", "failed_actions", "actions", "metrics"],
+      "additionalProperties": false
+    },
+    "critic_result": {
+      "type": "object",
+      "properties": {
+        "verification_summary": {"type": "string"},
+        "overall_status": {"type": "string"},
+        "success_rate": {"type": "number"},
+        "total_verified": {"type": "number"},
+        "successful": {"type": "number"},
+        "failed": {"type": "number"},
+        "retried": {"type": "number"},
+        "verification_details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "item": {"type": "string"},
+              "status": {"type": "string"},
+              "notes": {"type": "string"},
+              "retry_recommended": {"type": "boolean"}
+            },
+            "required": ["item", "status", "notes", "retry_recommended"],
+            "additionalProperties": false
+          }
+        },
+        "recommendations": {"type": "string"},
+        "quality_score": {"type": "string"}
+      },
+      "required": ["verification_summary", "overall_status", "success_rate", "total_verified", "successful", "failed", "retried", "verification_details", "recommendations", "quality_score"],
+      "additionalProperties": false
+    }
+  }
+}

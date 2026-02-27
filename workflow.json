@@ -1,0 +1,112 @@
+{
+  "workflow_name": "BIZAGENT AI",
+  "description": "Autonomous business assistant with a manager-subagent pipeline architecture",
+  "nodes": [
+    {"id": "input_node", "type": "Input", "label": "User Input", "nodeCategory": "input"},
+    {"id": "pipeline_coordinator", "type": "Agent", "label": "Pipeline Coordinator", "nodeCategory": "agent"},
+    {"id": "planner_agent", "type": "Agent", "label": "Planner Agent", "nodeCategory": "agent"},
+    {"id": "data_analyst_agent", "type": "Agent", "label": "Data Analyst Agent", "nodeCategory": "agent"},
+    {"id": "execution_agent", "type": "Agent", "label": "Execution Agent", "nodeCategory": "agent"},
+    {"id": "critic_agent", "type": "Agent", "label": "Critic Agent", "nodeCategory": "agent"},
+    {"id": "action_executor_coordinator", "type": "Agent", "label": "Action Executor Coordinator", "nodeCategory": "agent"},
+    {"id": "action_execution_agent", "type": "Agent", "label": "Action Execution Agent", "nodeCategory": "agent"},
+    {"id": "action_critic_agent", "type": "Agent", "label": "Action Critic Agent", "nodeCategory": "agent"},
+    {"id": "output_node", "type": "Output", "label": "Final Output", "nodeCategory": "end"}
+  ],
+  "edges": [
+    {"source": "input_node", "target": "pipeline_coordinator"},
+    {"source": "pipeline_coordinator", "target": "planner_agent"},
+    {"source": "pipeline_coordinator", "target": "data_analyst_agent"},
+    {"source": "pipeline_coordinator", "target": "execution_agent"},
+    {"source": "pipeline_coordinator", "target": "critic_agent"},
+    {"source": "input_node", "target": "action_executor_coordinator"},
+    {"source": "action_executor_coordinator", "target": "action_execution_agent"},
+    {"source": "action_executor_coordinator", "target": "action_critic_agent"},
+    {"source": "critic_agent", "target": "output_node"},
+    {"source": "action_critic_agent", "target": "output_node"}
+  ],
+  "agents": {
+    "pipeline_coordinator": {
+      "agent_id": "69a1937afb65cf120ab6f9a6",
+      "name": "Pipeline Coordinator",
+      "type": "manager",
+      "description": "Orchestrates the strict Planner->Analyst->Execution->Critic pipeline sequentially",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": ["69a1935036ebfbd5a7dc3451", "69a19351ff9f5d1338ea16cf", "69a1935178bb4ecc77c12d1c", "69a19351ff9f5d1338ea16d1"]
+    },
+    "planner_agent": {
+      "agent_id": "69a1935036ebfbd5a7dc3451",
+      "name": "Planner Agent",
+      "type": "sub-agent",
+      "description": "Analyzes business problems and generates step-by-step action plans",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95
+    },
+    "data_analyst_agent": {
+      "agent_id": "69a19351ff9f5d1338ea16cf",
+      "name": "Data Analyst Agent",
+      "type": "sub-agent",
+      "description": "Performs data analysis, generates chart specifications and insights",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1
+    },
+    "execution_agent": {
+      "agent_id": "69a1935178bb4ecc77c12d1c",
+      "name": "Execution Agent",
+      "type": "sub-agent",
+      "description": "Executes planned actions including emails, SMS, WhatsApp, and reports",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    "critic_agent": {
+      "agent_id": "69a19351ff9f5d1338ea16d1",
+      "name": "Critic Agent",
+      "type": "sub-agent",
+      "description": "Verifies execution results and produces verification reports",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    "action_executor_coordinator": {
+      "agent_id": "69a1937a177bcf99abd099ec",
+      "name": "Action Executor Coordinator",
+      "type": "manager",
+      "description": "Orchestrates direct action execution bypassing planning and analysis",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": ["69a1935136ebfbd5a7dc3453", "69a193522ba5b1b990165e84"]
+    },
+    "action_execution_agent": {
+      "agent_id": "69a1935136ebfbd5a7dc3453",
+      "name": "Action Execution Agent",
+      "type": "sub-agent",
+      "description": "Executes user instructions directly without planning",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    "action_critic_agent": {
+      "agent_id": "69a193522ba5b1b990165e84",
+      "name": "Action Critic Agent",
+      "type": "sub-agent",
+      "description": "Verifies action execution results and produces summary reports",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1
+    }
+  }
+}

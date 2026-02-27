@@ -1,0 +1,44 @@
+{
+  "agents": {
+    "pipeline_coordinator": {
+      "agent_id": "69a1937afb65cf120ab6f9a6",
+      "name": "Pipeline Coordinator",
+      "type": "manager"
+    },
+    "planner_agent": {
+      "agent_id": "69a1935036ebfbd5a7dc3451",
+      "name": "Planner Agent",
+      "type": "sub-agent"
+    },
+    "data_analyst_agent": {
+      "agent_id": "69a19351ff9f5d1338ea16cf",
+      "name": "Data Analyst Agent",
+      "type": "sub-agent"
+    },
+    "execution_agent": {
+      "agent_id": "69a1935178bb4ecc77c12d1c",
+      "name": "Execution Agent",
+      "type": "sub-agent"
+    },
+    "critic_agent": {
+      "agent_id": "69a19351ff9f5d1338ea16d1",
+      "name": "Critic Agent",
+      "type": "sub-agent"
+    },
+    "action_executor_coordinator": {
+      "agent_id": "69a1937a177bcf99abd099ec",
+      "name": "Action Executor Coordinator",
+      "type": "manager"
+    },
+    "action_execution_agent": {
+      "agent_id": "69a1935136ebfbd5a7dc3453",
+      "name": "Action Execution Agent",
+      "type": "sub-agent"
+    },
+    "action_critic_agent": {
+      "agent_id": "69a193522ba5b1b990165e84",
+      "name": "Action Critic Agent",
+      "type": "sub-agent"
+    }
+  }
+}
